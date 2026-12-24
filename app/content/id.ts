@@ -151,6 +151,26 @@ export const id: Dict = {
       { name: "Kecerdasan keputusan", text: "Mengapa keputusan dibuat dan apa hasilnya, agar keputusan berikutnya lebih baik." },
       { name: "Kecerdasan pelanggan", text: "Apa yang dihargai pelanggan dan di mana mereka berisiko pergi." },
     ],
+    ops: { title: "Pesanan per jam, Sabtu", hours: ["07", "08", "09", "10", "11", "12", "13", "14"], label: "Hambatan", note: "Pukul 08 sampai 10 paling ramai. Packing telat 40 menit." },
+    decision: {
+      title: "Catatan keputusan",
+      rows: [
+        { k: "Keputusan", v: "Pesan arabika 35 kg" },
+        { k: "Alasan", v: "Prakiraan hujan akhir pekan" },
+        { k: "Hasil", v: "0 kg terbuang, stok aman" },
+      ],
+      reused: "Dipakai lagi di 3 pesanan berikutnya",
+    },
+    customer: {
+      title: "Pelanggan",
+      rows: [
+        { who: "Toko Maju", note: "Order tiap Senin, selalu susu oat" },
+        { who: "Kafe Lima", note: "Belanja naik tiap bulan" },
+        { who: "Warung Bu Sri", note: "18 hari tanpa order" },
+      ],
+      risk: "Berisiko",
+      suggest: "Kirim sapaan ke Warung Bu Sri?",
+    },
     editionsTitle: "Mulai dengan Spark. Tumbuh ke Apex.",
     editionsHead: ["", "BOA Spark", "BOA Apex"],
     editions: [

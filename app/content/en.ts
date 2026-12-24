@@ -153,6 +153,27 @@ export const en = {
       { name: "Decision intelligence", text: "Why decisions were made and what resulted, so each one improves the next." },
       { name: "Customer intelligence", text: "What customers value and where they are at risk." },
     ],
+    // sample content for the three knowledge vignettes
+    ops: { title: "Orders per hour, Saturday", hours: ["07", "08", "09", "10", "11", "12", "13", "14"], label: "Bottleneck", note: "08 to 10 is the peak. Packing runs 40 min behind." },
+    decision: {
+      title: "Decision record",
+      rows: [
+        { k: "Decision", v: "Order 35 kg arabica" },
+        { k: "Why", v: "Rainy weekend forecast" },
+        { k: "Result", v: "0 kg wasted, no stock-out" },
+      ],
+      reused: "Reused in 3 later orders",
+    },
+    customer: {
+      title: "Customers",
+      rows: [
+        { who: "Toko Maju", note: "Orders every Monday, always oat milk" },
+        { who: "Kafe Lima", note: "Spends more every month" },
+        { who: "Warung Bu Sri", note: "No order in 18 days" },
+      ],
+      risk: "At risk",
+      suggest: "Send Warung Bu Sri a check-in?",
+    },
     editionsTitle: "Start with Spark. Grow into Apex.",
     editionsHead: ["", "BOA Spark", "BOA Apex"],
     editions: [
