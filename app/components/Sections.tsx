@@ -42,18 +42,113 @@ export function Fig({ n }: { n: number }) {
   );
 }
 
+/* Three small product vignettes: each one shows the claim under it, with the hero's sample data. */
+const CHECK = (
+  <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
+    <path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+function SeeVignette() {
+  const { t } = useT();
+  const s = t.home.see;
+  return (
+    <div className="vg vg-see" data-ui aria-hidden="true">
+      <div className="vg-see__src">
+        {s.sources.map((x) => (
+          <span key={x}>{x}</span>
+        ))}
+      </div>
+      <div className="vg-see__wires">
+        <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+          {[50, 150, 250, 350].map((x, i) => {
+            const d = `M${x} 0 C${x} 55 200 45 200 100`;
+            return (
+              <g key={x}>
+                <path d={d} className="vg-see__wire" />
+                <path d={d} pathLength={1} className="vg-see__pulse" style={{ "--i": i } as React.CSSProperties} />
+              </g>
+            );
+          })}
+        </svg>
+        <span className="vg__orb vg-see__orb" />
+      </div>
+      <div className="vg-see__card">
+        <span className="vg-see__label">{s.label}</span>
+        <span>{s.insight}</span>
+      </div>
+    </div>
+  );
+}
+
+function RunVignette() {
+  const { t } = useT();
+  const r = t.home.run;
+  return (
+    <div className="vg vg-run" data-ui aria-hidden="true">
+      <div className="vg-run__head">
+        <span>{r.title}</span>
+        <span className="vg-run__agent">
+          <span className="vg__orb" />
+          ionTone
+        </span>
+      </div>
+      <ul className="vg-run__list">
+        {r.tasks.map((x, i) => (
+          <li key={x} style={{ "--i": i } as React.CSSProperties}>
+            <span className="vg-run__check">{CHECK}</span>
+            <span className="vg-run__task">{x}</span>
+            <span className="vg-run__state">
+              <span className="vg-run__q">{r.queued}</span>
+              <span className="vg-run__d">{r.done}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function LearnVignette() {
+  const { t } = useT();
+  const l = t.home.learn;
+  return (
+    <div className="vg vg-learn" data-ui aria-hidden="true">
+      <ol className="vg-learn__log">
+        {l.log.map((x, i) => (
+          <li key={x.text} className={i === 2 ? "is-learned" : undefined} style={{ "--i": i } as React.CSSProperties}>
+            {x.who === "ionTone" ? <span className="vg__orb" /> : <span className="vg-learn__you">{x.who.charAt(0)}</span>}
+            <span>
+              <b>{x.who}</b>
+              {x.text}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <span className="vg-learn__tag">
+        {CHECK}
+        {l.tag}
+      </span>
+    </div>
+  );
+}
+
+const VIGNETTES = [SeeVignette, RunVignette, LearnVignette];
+
 export function Figs() {
   const { t } = useT();
   return (
     <div className="figs">
-      {t.home.figs.map((f, i) => (
-        <Reveal key={f.n} delay={i * 80} className="figs__item">
-          <p className="figs__n">{f.n}</p>
-          <Fig n={i} />
-          <h3>{f.title}</h3>
-          <p className="muted">{f.text}</p>
-        </Reveal>
-      ))}
+      {t.home.figs.map((f, i) => {
+        const V = VIGNETTES[i];
+        return (
+          <Reveal key={f.title} delay={i * 80} className="figs__item">
+            <V />
+            <h3>{f.title}</h3>
+            <p className="muted">{f.text}</p>
+          </Reveal>
+        );
+      })}
     </div>
   );
 }

@@ -55,10 +55,21 @@ export const en = {
     statementB:
       "BOA Spark puts ionTone, aZaaS's AI, at the core of your operations, so routine work moves on its own and every decision gets sharper over time.",
     figs: [
-      { n: "FIG 0.1", title: "Sees the whole business", text: "ionTone studies how your business actually runs and proposes the next move." },
-      { n: "FIG 0.2", title: "Runs the routine", text: "Orders, invoices, follow-ups and restocks move without waiting on you." },
-      { n: "FIG 0.3", title: "Learns every cycle", text: "Every decision is captured, so operations improve instead of plateauing." },
+      { title: "Sees the whole business", text: "ionTone studies how your business actually runs and proposes the next move." },
+      { title: "Runs the routine", text: "Orders, invoices, follow-ups and restocks move without waiting on you." },
+      { title: "Learns every cycle", text: "Every decision is captured, so operations improve instead of plateauing." },
     ],
+    // sample content for the three vignettes above the figs
+    see: { sources: ["Orders", "Stock", "Chats", "Finance"], label: "Suggestion", insight: "Oat milk runs out Friday. Reorder 24 L today?" },
+    run: { title: "Queue", tasks: ["Route order #1047", "Send invoice #1043", "Remind Hotel Asri to pay", "Restock arabica beans"], queued: "Queued", done: "Done" },
+    learn: {
+      log: [
+        { who: "ionTone", text: "Drafted a 40 kg arabica order" },
+        { who: "You", text: "Changed it to 35 kg" },
+        { who: "ionTone", text: "Learned: rainy Saturdays sell less" },
+      ],
+      tag: "Next forecast adjusted",
+    },
     solutionsTitle: "Built for how SMEs work",
     solutionsLead: "One core, applied to the work your business actually does.",
     journeyTitle: "Hand over work as trust grows",

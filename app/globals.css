@@ -184,7 +184,6 @@ h3 { font-size: var(--fs-title); line-height: 1.35; letter-spacing: -0.016em; }
 .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); margin-top: clamp(72px, 9vw, 120px); }
 .figs__item, .stat, .loop3__item { position: relative; }
 .figs__item + .figs__item::before, .stat + .stat::before, .loop3__item + .loop3__item::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); width: 1px; background: var(--line); }
-.figs__n { color: var(--dim); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fs-ui-sm); letter-spacing: 0.04em; }
 .fig { display: block; width: 100%; max-width: 280px; height: auto; margin: 24px 0 32px; }
 .fig__iso path, .fig__iso circle { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1; }
 .fig__dash { stroke-dasharray: 3 4; animation: dash 6s linear infinite; }
@@ -196,6 +195,56 @@ h3 { font-size: var(--fs-title); line-height: 1.35; letter-spacing: -0.016em; }
 .fig__orbit { transform-origin: 120px 80px; animation: spin 7s var(--ease-spring) infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .figs__item h3 { margin-bottom: 6px; }
+
+/* vignettes (home figs). Static state = the finished state; motion only plays once in view. */
+.vg { position: relative; display: grid; height: 236px; margin-bottom: 28px; padding: 16px; overflow: hidden; border-radius: var(--r-lg); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2); font-size: var(--fs-ui); line-height: 1.4; }
+.vg__orb { flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #b8ffe3, var(--mint) 45%, #0c7a55); box-shadow: 0 0 12px rgba(62, 230, 168, 0.5); }
+.vg-see { grid-template-rows: auto minmax(0, 1fr) auto; }
+.vg-see__src { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.vg-see__src span { padding: 5px 0; border-radius: 6px; background: var(--bg-3); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-size: var(--fs-ui-sm); text-align: center; }
+.vg-see__wires { position: relative; margin-bottom: 14px; }
+.vg-see__wires svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.vg-see__wire, .vg-see__pulse { fill: none; vector-effect: non-scaling-stroke; }
+.vg-see__wire { stroke: var(--line-2); stroke-width: 1; }
+.vg-see__pulse { stroke: var(--mint); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 0.14 1; stroke-dashoffset: 0.14; }
+.vg-see__orb { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); }
+.vg-see__card { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: rgba(62, 230, 168, 0.06); box-shadow: inset 0 0 0 1px rgba(62, 230, 168, 0.18); color: var(--text); }
+.vg-see__label { color: var(--mint); font-size: var(--fs-ui-sm); font-weight: 510; }
+.vg-run { grid-template-rows: auto 1fr; gap: 12px; }
+.vg-run__head { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: var(--fs-ui-sm); }
+.vg-run__agent { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 510; }
+.vg-run__agent .vg__orb { width: 10px; height: 10px; }
+.vg-run__list { display: grid; gap: 6px; align-content: start; }
+.vg-run__list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--bg-3); box-shadow: inset 0 0 0 1px var(--line); }
+.vg-run__task { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vg-run__check { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--mint-dim); color: var(--mint); }
+.vg-run__state { display: grid; justify-items: end; font-size: var(--fs-ui-sm); }
+.vg-run__q, .vg-run__d { grid-area: 1 / 1; }
+.vg-run__q { color: var(--dim); opacity: 0; }
+.vg-run__d { color: var(--mint); }
+.vg-learn { grid-template-rows: 1fr auto; }
+.vg-learn__log { display: grid; gap: 14px; align-content: start; }
+.vg-learn__log li { position: relative; display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: start; gap: 10px; }
+.vg-learn__log li .vg__orb { margin: 2px; }
+.vg-learn__log li:not(:last-child)::after { content: ""; position: absolute; left: 8.5px; top: 22px; bottom: -12px; width: 1px; background: var(--line-2); }
+.vg-learn__log b { display: block; color: var(--muted); font-size: var(--fs-ui-sm); font-weight: 510; }
+.vg-learn__log li.is-learned span:last-child { color: var(--text); }
+.vg-learn__you { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--bg-4); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--text); font-size: 10px; font-weight: 600; }
+.vg-learn__tag { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--mint-dim); color: var(--mint); font-size: var(--fs-ui-sm); font-weight: 510; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .figs__item.is-in .vg-see__pulse { animation: see-pulse 5s var(--ease-out) infinite; animation-delay: calc(var(--i) * 160ms); }
+  .js .figs__item.is-in .vg-see__card { animation: see-card 5s var(--ease-out) infinite; }
+  .js .figs__item.is-in .vg-run__q { animation: run-q 8s var(--ease) infinite both; animation-delay: calc(var(--i) * 1.1s); }
+  .js .figs__item.is-in .vg-run__d { animation: run-d 8s var(--ease) infinite both; animation-delay: calc(var(--i) * 1.1s); }
+  .js .figs__item.is-in .vg-run__check { animation: run-chk 8s var(--ease) infinite both; animation-delay: calc(var(--i) * 1.1s); }
+  .js .figs__item.is-in .vg-learn__log li, .js .figs__item.is-in .vg-learn__tag { animation: learn-in 9s var(--ease-out) infinite both; animation-delay: calc(var(--i, 3) * 1.1s); }
+}
+@keyframes see-pulse { 0% { stroke-dashoffset: 0.14; } 36%, 100% { stroke-dashoffset: -1; } }
+@keyframes see-card { 0%, 38% { opacity: 0; transform: translateY(6px); } 48%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes run-q { 0%, 12% { opacity: 1; } 16%, 86% { opacity: 0; } 92%, 100% { opacity: 1; } }
+@keyframes run-d { 0%, 12% { opacity: 0; transform: scale(0.8); } 16%, 86% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: scale(0.8); } }
+@keyframes run-chk { 0%, 12% { background-color: transparent; color: transparent; box-shadow: inset 0 0 0 1px var(--line-2); } 16%, 86% { background-color: var(--mint-dim); color: var(--mint); box-shadow: inset 0 0 0 1px transparent; } 92%, 100% { background-color: transparent; color: transparent; box-shadow: inset 0 0 0 1px var(--line-2); } }
+@keyframes learn-in { 0% { opacity: 0; transform: translateY(6px); } 8%, 82% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
 
 /* spotlight cards */
 .card { position: relative; border-radius: var(--r-lg); background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)); box-shadow: inset 0 0 0 1px var(--line); }
