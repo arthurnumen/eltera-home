@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useT } from "./i18n";
 import { AppPreview } from "./AppPreview";
 import { Reveal, Spotlight, WordReveal } from "./motion";
-import { CtaBand, Fig, Figs, IndustryTabs, Journey, Stats } from "./Sections";
+import { CtaBand, Figs, IndustryTabs, Journey, KnowledgeFigs, Stats } from "./Sections";
 
 /* ---------- Home ---------- */
 export function HomeView() {
@@ -169,15 +169,7 @@ export function ProductView() {
         <Reveal className="sec-head">
           <h2>{p.knowledgeTitle}</h2>
         </Reveal>
-        <div className="figs">
-          {p.knowledge.map((k, i) => (
-            <Reveal key={k.name} delay={i * 80} className="figs__item">
-              <Fig n={i} />
-              <h3>{k.name}</h3>
-              <p className="muted">{k.text}</p>
-            </Reveal>
-          ))}
-        </div>
+        <KnowledgeFigs />
       </section>
 
       <section className="section wrap">
