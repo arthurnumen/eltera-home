@@ -54,10 +54,20 @@ export const id: Dict = {
     statementB:
       "BOA Spark menempatkan ionTone, AI dari aZaaS, di inti operasional Anda, sehingga pekerjaan rutin berjalan sendiri dan setiap keputusan makin tajam dari waktu ke waktu.",
     figs: [
-      { n: "FIG 0.1", title: "Melihat seluruh bisnis", text: "ionTone mempelajari cara bisnis Anda benar-benar berjalan dan mengusulkan langkah berikutnya." },
-      { n: "FIG 0.2", title: "Menjalankan yang rutin", text: "Pesanan, faktur, tindak lanjut dan restok berjalan tanpa menunggu Anda." },
-      { n: "FIG 0.3", title: "Belajar setiap siklus", text: "Setiap keputusan tercatat, sehingga operasional terus membaik." },
+      { title: "Melihat seluruh bisnis", text: "ionTone mempelajari cara bisnis Anda benar-benar berjalan dan mengusulkan langkah berikutnya." },
+      { title: "Menjalankan yang rutin", text: "Pesanan, faktur, tindak lanjut dan restok berjalan tanpa menunggu Anda." },
+      { title: "Belajar setiap siklus", text: "Setiap keputusan tercatat, sehingga operasional terus membaik." },
     ],
+    see: { sources: ["Pesanan", "Stok", "Chat", "Keuangan"], label: "Saran", insight: "Susu oat habis hari Jumat. Pesan ulang 24 L hari ini?" },
+    run: { title: "Antrean", tasks: ["Teruskan pesanan #1047", "Kirim faktur #1043", "Ingatkan Hotel Asri bayar", "Restok biji arabika"], queued: "Antre", done: "Selesai" },
+    learn: {
+      log: [
+        { who: "ionTone", text: "Menyusun pesanan arabika 40 kg" },
+        { who: "Anda", text: "Mengubahnya jadi 35 kg" },
+        { who: "ionTone", text: "Belajar: Sabtu hujan lebih sepi" },
+      ],
+      tag: "Prakiraan berikutnya disesuaikan",
+    },
     solutionsTitle: "Dibuat untuk cara kerja UMKM",
     solutionsLead: "Satu inti, diterapkan pada pekerjaan yang benar-benar dilakukan bisnis Anda.",
     journeyTitle: "Serahkan pekerjaan seiring kepercayaan tumbuh",
@@ -141,6 +151,26 @@ export const id: Dict = {
       { name: "Kecerdasan keputusan", text: "Mengapa keputusan dibuat dan apa hasilnya, agar keputusan berikutnya lebih baik." },
       { name: "Kecerdasan pelanggan", text: "Apa yang dihargai pelanggan dan di mana mereka berisiko pergi." },
     ],
+    ops: { title: "Pesanan per jam, Sabtu", hours: ["07", "08", "09", "10", "11", "12", "13", "14"], label: "Hambatan", note: "Pukul 08 sampai 10 paling ramai. Packing telat 40 menit." },
+    decision: {
+      title: "Catatan keputusan",
+      rows: [
+        { k: "Keputusan", v: "Pesan arabika 35 kg" },
+        { k: "Alasan", v: "Prakiraan hujan akhir pekan" },
+        { k: "Hasil", v: "0 kg terbuang, stok aman" },
+      ],
+      reused: "Dipakai lagi di 3 pesanan berikutnya",
+    },
+    customer: {
+      title: "Pelanggan",
+      rows: [
+        { who: "Toko Maju", note: "Order tiap Senin, selalu susu oat" },
+        { who: "Kafe Lima", note: "Belanja naik tiap bulan" },
+        { who: "Warung Bu Sri", note: "18 hari tanpa order" },
+      ],
+      risk: "Berisiko",
+      suggest: "Kirim sapaan ke Warung Bu Sri?",
+    },
     editionsTitle: "Mulai dengan Spark. Tumbuh ke Apex.",
     editionsHead: ["", "BOA Spark", "BOA Apex"],
     editions: [

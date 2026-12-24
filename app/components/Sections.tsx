@@ -5,55 +5,214 @@ import { useState } from "react";
 import { useT } from "./i18n";
 import { Reveal, Spotlight, useScrollProgress } from "./motion";
 
-/* Line diagrams for FIG 0.1–0.3 (drawn, animated with dash offsets) */
-export function Fig({ n }: { n: number }) {
-  if (n === 0)
-    return (
-      <svg className="fig" viewBox="0 0 240 160" aria-hidden="true">
-        <g className="fig__iso">
-          <path d="M120 30 200 75 120 120 40 75Z" />
-          <path d="M120 50 165 75 120 100 75 75Z" className="fig__dash" />
-          <circle cx="120" cy="75" r="5" className="fig__hot" />
-          <path d="M120 75 120 30M120 75 200 75M120 75 120 120M120 75 40 75" className="fig__dash fig__dash--slow" />
-        </g>
-      </svg>
-    );
-  if (n === 1)
-    return (
-      <svg className="fig" viewBox="0 0 240 160" aria-hidden="true">
-        <g className="fig__iso">
-          <path d="M40 100 120 55 200 100 120 145Z" />
-          <path d="M70 90 120 62 170 90 120 118Z" />
-          <path d="M95 82 120 68 145 82 120 96Z" className="fig__fill" />
-          <path d="M120 20v40" className="fig__dash" />
-          <circle cx="120" cy="20" r="4" className="fig__hot" />
-        </g>
-      </svg>
-    );
+/* Three small product vignettes: each one shows the claim under it, with the hero's sample data. */
+const CHECK = (
+  <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
+    <path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+function SeeVignette() {
+  const { t } = useT();
+  const s = t.home.see;
   return (
-    <svg className="fig" viewBox="0 0 240 160" aria-hidden="true">
-      <g className="fig__iso">
-        <circle cx="120" cy="80" r="56" />
-        <circle cx="120" cy="80" r="56" className="fig__arc" />
-        <circle cx="120" cy="80" r="30" className="fig__dash" />
-        <circle cx="176" cy="80" r="4" className="fig__hot fig__orbit" />
-      </g>
-    </svg>
+    <div className="vg vg-see" data-ui aria-hidden="true">
+      <div className="vg-see__src">
+        {s.sources.map((x) => (
+          <span key={x}>{x}</span>
+        ))}
+      </div>
+      <div className="vg-see__wires">
+        <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+          {[50, 150, 250, 350].map((x, i) => {
+            const d = `M${x} 0 C${x} 55 200 45 200 100`;
+            return (
+              <g key={x}>
+                <path d={d} className="vg-see__wire" />
+                <path d={d} pathLength={1} className="vg-see__pulse" style={{ "--i": i } as React.CSSProperties} />
+              </g>
+            );
+          })}
+        </svg>
+        <span className="vg__orb vg-see__orb" />
+      </div>
+      <div className="vg-see__card">
+        <span className="vg-see__label">{s.label}</span>
+        <span>{s.insight}</span>
+      </div>
+    </div>
   );
 }
+
+function RunVignette() {
+  const { t } = useT();
+  const r = t.home.run;
+  return (
+    <div className="vg vg-run" data-ui aria-hidden="true">
+      <div className="vg-run__head">
+        <span>{r.title}</span>
+        <span className="vg-run__agent">
+          <span className="vg__orb" />
+          ionTone
+        </span>
+      </div>
+      <ul className="vg-run__list">
+        {r.tasks.map((x, i) => (
+          <li key={x} style={{ "--i": i } as React.CSSProperties}>
+            <span className="vg-run__check">{CHECK}</span>
+            <span className="vg-run__task">{x}</span>
+            <span className="vg-run__state">
+              <span className="vg-run__q">{r.queued}</span>
+              <span className="vg-run__d">{r.done}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function LearnVignette() {
+  const { t } = useT();
+  const l = t.home.learn;
+  return (
+    <div className="vg vg-learn" data-ui aria-hidden="true">
+      <ol className="vg-learn__log">
+        {l.log.map((x, i) => (
+          <li key={x.text} className={i === 2 ? "is-learned" : undefined} style={{ "--i": i } as React.CSSProperties}>
+            {x.who === "ionTone" ? <span className="vg__orb" /> : <span className="vg-learn__you">{x.who.charAt(0)}</span>}
+            <span>
+              <b>{x.who}</b>
+              {x.text}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <span className="vg-learn__tag">
+        {CHECK}
+        {l.tag}
+      </span>
+    </div>
+  );
+}
+
+const VIGNETTES = [SeeVignette, RunVignette, LearnVignette];
 
 export function Figs() {
   const { t } = useT();
   return (
     <div className="figs">
-      {t.home.figs.map((f, i) => (
-        <Reveal key={f.n} delay={i * 80} className="figs__item">
-          <p className="figs__n">{f.n}</p>
-          <Fig n={i} />
-          <h3>{f.title}</h3>
-          <p className="muted">{f.text}</p>
-        </Reveal>
-      ))}
+      {t.home.figs.map((f, i) => {
+        const V = VIGNETTES[i];
+        return (
+          <Reveal key={f.title} delay={i * 80} className="figs__item">
+            <V />
+            <h3>{f.title}</h3>
+            <p className="muted">{f.text}</p>
+          </Reveal>
+        );
+      })}
+    </div>
+  );
+}
+
+/* Product page: three vignettes of what ionTone remembers. Same rules as the home ones. */
+const BARS = [28, 82, 96, 70, 42, 48, 56, 34];
+const PEAK = [1, 2];
+
+function OpsVignette() {
+  const { t } = useT();
+  const o = t.product.ops;
+  return (
+    <div className="vg vg-ops" data-ui aria-hidden="true">
+      <div className="vg-run__head">
+        <span>{o.title}</span>
+      </div>
+      <div className="vg-ops__chart">
+        {BARS.map((h, i) => (
+          <span key={i} className={PEAK.includes(i) ? "is-peak" : undefined} style={{ "--h": h / 100, "--i": i } as React.CSSProperties}>
+            <i />
+            <em>{o.hours[i]}</em>
+          </span>
+        ))}
+      </div>
+      <div className="vg-see__card vg-ops__note">
+        <span className="vg-see__label">{o.label}</span>
+        <span>{o.note}</span>
+      </div>
+    </div>
+  );
+}
+
+function DecisionVignette() {
+  const { t } = useT();
+  const d = t.product.decision;
+  return (
+    <div className="vg vg-dec" data-ui aria-hidden="true">
+      <div className="vg-run__head">
+        <span>{d.title}</span>
+        <span>#D-118</span>
+      </div>
+      <dl className="vg-dec__rows">
+        {d.rows.map((r, i) => (
+          <div key={r.k} className={i === 2 ? "is-result" : undefined} style={{ "--i": i } as React.CSSProperties}>
+            <dt>{r.k}</dt>
+            <dd>
+              {i === 2 && <span className="vg-run__check">{CHECK}</span>}
+              {r.v}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <span className="vg-dec__reused">
+        <span className="vg__orb" />
+        {d.reused}
+      </span>
+    </div>
+  );
+}
+
+function CustomerVignette() {
+  const { t } = useT();
+  const c = t.product.customer;
+  return (
+    <div className="vg vg-cus" data-ui aria-hidden="true">
+      <ul className="vg-cus__list">
+        {c.rows.map((r, i) => (
+          <li key={r.who} className={i === 2 ? "is-risk" : undefined} style={{ "--i": i } as React.CSSProperties}>
+            <span className="vg-cus__av">{r.who.charAt(0)}</span>
+            <span className="vg-cus__who">
+              <b>{r.who}</b>
+              {r.note}
+            </span>
+            {i === 2 && <span className="vg-cus__flag">{c.risk}</span>}
+          </li>
+        ))}
+      </ul>
+      <span className="vg-cus__suggest">
+        <span className="vg__orb" />
+        {c.suggest}
+      </span>
+    </div>
+  );
+}
+
+const KNOWLEDGE = [OpsVignette, DecisionVignette, CustomerVignette];
+
+export function KnowledgeFigs() {
+  const { t } = useT();
+  return (
+    <div className="figs">
+      {t.product.knowledge.map((k, i) => {
+        const V = KNOWLEDGE[i];
+        return (
+          <Reveal key={k.name} delay={i * 80} className="figs__item">
+            <V />
+            <h3>{k.name}</h3>
+            <p className="muted">{k.text}</p>
+          </Reveal>
+        );
+      })}
     </div>
   );
 }
